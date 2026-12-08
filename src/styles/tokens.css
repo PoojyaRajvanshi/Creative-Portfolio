@@ -1,0 +1,39 @@
+:root {
+  /* Uploaded Palette: Dusk Camellia, Ballet Slipper, Lemon Chiffon Dream, Golden Lichen */
+  --bg-paper: #FCF8EC;
+  --bg-paper-warm: #F6EED5;
+  --bg-surface: #FFFDF9;
+  --bg-surface-soft: #FDF8EA;
+
+  --camellia: #E06A8E;
+  --camellia-deep: #9B3456;
+  --camellia-dark: #7E2643;
+  --ballet: #E9A8A8;
+  --ballet-soft: #FDF1F2;
+  --chiffon: #F5E1A4;
+  --chiffon-soft: #FDF6E0;
+  --lichen: #BBAA6C;
+  --lichen-soft: #F6F2E2;
+
+  /* Ink & Borders */
+  --ink-primary: #2B2326;
+  --ink-secondary: #574B4F;
+  --ink-muted: #73666A;
+  --border-hairline: #E5D9BD;
+  --border-subtle: #EDE4CE;
+
+  /* Premium Editorial Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Radii */
+  --shadow-soft: 0 10px 30px rgba(84, 52, 62, 0.06), 0 1px 3px rgba(84, 52, 62, 0.04);
+  --shadow-elevated: 0 20px 48px rgba(84, 52, 62, 0.1);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
+  /* Layout */
+  --container-max: 1120px;
+  --section-pad: clamp(3.75rem, 6.5vw, 5.75rem);
+}

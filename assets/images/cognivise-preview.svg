@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="100%" height="100%">
+  <defs>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1A1917" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9531E" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#D9531E" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect width="920" height="580" rx="16" fill="#F4F1EA"/>
+  <rect x="2" y="2" width="916" height="576" rx="14" fill="none" stroke="#E6E1D6" stroke-width="1.5"/>
+
+  <!-- Main App Shell -->
+  <g transform="translate(40, 36)" filter="url(#cardShadow)">
+    <rect width="840" height="508" rx="12" fill="#FFFFFF" stroke="#EAE6DF" stroke-width="1"/>
+    
+    <!-- App Header Bar -->
+    <rect width="840" height="54" rx="12" fill="#FAF8F5" stroke="#EAE6DF" stroke-width="1"/>
+    <rect x="0" y="44" width="840" height="10" fill="#FAF8F5"/>
+    <line x1="0" y1="54" x2="840" y2="54" stroke="#EAE6DF" stroke-width="1"/>
+
+    <!-- App Title & Privacy Badge -->
+    <circle cx="28" cy="27" r="5" fill="#D9531E"/>
+    <text x="42" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1A1917" letter-spacing="0.3">COGNIVISE</text>
+    <text x="122" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#88847D">/ Daily Reflection &amp; Trends</text>
+
+    <!-- Privacy Status Indicator (User Control focus) -->
+    <rect x="580" y="14" width="236" height="26" rx="13" fill="#F3EFE8" stroke="#E2DDD4" stroke-width="1"/>
+    <path d="M 596 24 L 596 22 C 596 18.5 604 18.5 604 22 L 604 24 M 593 24 L 607 24 C 608 24 608.5 24.5 608.5 25.5 L 608.5 30.5 C 608.5 31.5 608 32 607 32 L 593 32 C 592 32 591.5 31.5 591.5 30.5 L 591.5 25.5 C 591.5 24.5 592 24 593 24 Z" fill="none" stroke="#5E5B54" stroke-width="1.2"/>
+    <text x="615" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#3E3C37">Local Vault: 100% Private (No Sync)</text>
+
+    <!-- App Content Body: 2 Columns -->
+    
+    <!-- Left Column: Mood Reflection & Journaling -->
+    <g transform="translate(28, 76)">
+      <!-- Section 1: Today's State -->
+      <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#D9531E" letter-spacing="0.8">STEP 01 • EMOTIONAL SPECTRUM</text>
+      <text x="0" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#1A1917">How would you describe your mental space today?</text>
+      
+      <!-- Mood Chips -->
+      <g transform="translate(0, 52)">
+        <rect x="0" y="0" width="88" height="32" rx="16" fill="#FDF5F0" stroke="#D9531E" stroke-width="1.5"/>
+        <text x="44" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#D9531E" text-anchor="middle">Reflective</text>
+
+        <rect x="96" y="0" width="82" height="32" rx="16" fill="#FAF8F5" stroke="#E5E0D8" stroke-width="1"/>
+        <text x="137" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5E5B54" text-anchor="middle">Steady</text>
+
+        <rect x="186" y="0" width="80" height="32" rx="16" fill="#FAF8F5" stroke="#E5E0D8" stroke-width="1"/>
+        <text x="226" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5E5B54" text-anchor="middle">Fatigued</text>
+
+        <rect x="274" y="0" width="80" height="32" rx="16" fill="#FAF8F5" stroke="#E5E0D8" stroke-width="1"/>
+        <text x="314" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5E5B54" text-anchor="middle">Anxious</text>
+
+        <rect x="362" y="0" width="76" height="32" rx="16" fill="#FAF8F5" stroke="#E5E0D8" stroke-width="1"/>
+        <text x="400" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5E5B54" text-anchor="middle">+ Add tag</text>
+      </g>
+
+      <!-- Section 2: Guided Journaling Prompt -->
+      <g transform="translate(0, 104)">
+        <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#88847D" letter-spacing="0.8">STEP 02 • UNPACKING CONTEXT</text>
+        <rect x="0" y="28" width="440" height="136" rx="8" fill="#FAF8F5" stroke="#E5E0D8" stroke-width="1"/>
+        <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-style="italic" fill="#88847D">What shifted your momentum this afternoon?</text>
+        <text x="16" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#24221F">Spent 3 hours unblocking the navigation flow. Felt tired at first,</text>
+        <text x="16" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#24221F">but simplifying the hierarchy brought a lot of relief.</text>
+        
+        <!-- Factor tags -->
+        <g transform="translate(16, 120)">
+          <rect x="0" y="4" width="78" height="22" rx="4" fill="#EAE6DF"/>
+          <text x="39" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#55524B" text-anchor="middle">Deep Work</text>
+
+          <rect x="84" y="4" width="86" height="22" rx="4" fill="#EAE6DF"/>
+          <text x="127" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#55524B" text-anchor="middle">Break Walk</text>
+
+          <rect x="176" y="4" width="102" height="22" rx="4" fill="#EAE6DF"/>
+          <text x="227" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#55524B" text-anchor="middle">Screen Fatigue</text>
+        </g>
+      </g>
+
+      <!-- Section 3: Privacy & Retention Notice -->
+      <g transform="translate(0, 290)">
+        <rect x="0" y="0" width="440" height="96" rx="8" fill="#F8F6F1" stroke="#E5E0D8" stroke-width="1"/>
+        <circle cx="24" cy="24" r="8" fill="#EAE5DC"/>
+        <text x="24" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#4A4740" text-anchor="middle">i</text>
+        <text x="42" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#1A1917">Transparent Privacy Guarantee</text>
+        <text x="42" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#6B6760">This entry is stored solely on your device. You can export</text>
+        <text x="42" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#6B6760">your encrypted JSON record or purge this week anytime.</text>
+        <text x="42" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#D9531E">Manage Storage &amp; Encryption Permissions →</text>
+      </g>
+    </g>
+
+    <!-- Right Column: Mood Trends & Immediate Support -->
+    <g transform="translate(496, 76)">
+      <!-- 7-Day Longitudinal Trends -->
+      <rect x="0" y="0" width="316" height="236" rx="10" fill="#FAF8F5" stroke="#EAE6DF" stroke-width="1"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#D9531E" letter-spacing="0.8">LONGITUDINAL CLARITY</text>
+      <text x="16" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#1A1917">7-Day Energy &amp; Mood Rhythm</text>
+      
+      <!-- Trend Graph Area -->
+      <g transform="translate(16, 60)">
+        <!-- Grid lines -->
+        <line x1="0" y1="20" x2="284" y2="20" stroke="#ECE8DF" stroke-dasharray="3 3"/>
+        <line x1="0" y1="60" x2="284" y2="60" stroke="#ECE8DF" stroke-dasharray="3 3"/>
+        <line x1="0" y1="100" x2="284" y2="100" stroke="#ECE8DF" stroke-dasharray="3 3"/>
+
+        <!-- Area Fill -->
+        <polygon points="10,85 55,68 100,75 145,45 190,52 235,32 275,38 275,115 10,115" fill="url(#chartGrad)"/>
+        
+        <!-- Smooth Curve Line -->
+        <path d="M 10 85 Q 35 68, 55 68 T 100 75 T 145 45 T 190 52 T 235 32 T 275 38" fill="none" stroke="#D9531E" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Data points -->
+        <circle cx="10" cy="85" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+        <circle cx="55" cy="68" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+        <circle cx="100" cy="75" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+        <circle cx="145" cy="45" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+        <circle cx="190" cy="52" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+        <circle cx="235" cy="32" r="4.5" fill="#D9531E" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="275" cy="38" r="3.5" fill="#FFFFFF" stroke="#D9531E" stroke-width="2"/>
+
+        <!-- Active point callout -->
+        <rect x="180" y="0" width="108" height="24" rx="4" fill="#1A1917"/>
+        <text x="234" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Fri: Focused (7.8)</text>
+
+        <!-- X Axis labels -->
+        <text x="10" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Mon</text>
+        <text x="55" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Tue</text>
+        <text x="100" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Wed</text>
+        <text x="145" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Thu</text>
+        <text x="190" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Fri</text>
+        <text x="235" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1A1917" text-anchor="middle">Sat</text>
+        <text x="275" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8A857D" text-anchor="middle">Sun</text>
+      </g>
+
+      <!-- Key Observation Text -->
+      <text x="16" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#66635C">Consistent higher energy observed after 30+ min walks.</text>
+
+      <!-- Support & Crisis Resources Card (Clear & Accessible) -->
+      <g transform="translate(0, 252)">
+        <rect width="316" height="134" rx="10" fill="#FFFBF8" stroke="#F1D7C8" stroke-width="1.2"/>
+        <rect x="14" y="14" width="22" height="22" rx="6" fill="#FEE9DE"/>
+        <path d="M 25 18 L 25 32 M 18 25 L 32 25" stroke="#D9531E" stroke-width="2" stroke-linecap="round"/>
+        <text x="44" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1A1917">Support &amp; Crisis Safety Net</text>
+        <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#5F5B54">Calm, non-stigmatizing access to free crisis</text>
+        <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#5F5B54">text lines and trusted peer support hotlines.</text>
+        
+        <rect x="16" y="88" width="284" height="32" rx="6" fill="#1A1917"/>
+        <text x="158" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#FAF8F5" text-anchor="middle">View Verified Resources (1-Tap Call/Text)</text>
+      </g>
+    </g>
+  </g>
+</svg>

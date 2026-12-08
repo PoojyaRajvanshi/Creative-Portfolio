@@ -1,0 +1,9 @@
+_legacy-static/
+powershell.bat
+test.txt
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/

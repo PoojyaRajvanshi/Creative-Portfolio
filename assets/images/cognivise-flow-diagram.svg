@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="100%" height="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C8880"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+
+  <rect width="860" height="320" rx="12" fill="#FAF8F5" stroke="#E6E2D8" stroke-width="1"/>
+  
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#D9531E" letter-spacing="0.8">USER JOURNEY &amp; INFORMATION ARCHITECTURE</text>
+  <text x="32" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#1A1917">Low-Friction Emotional Reflection Flow</text>
+
+  <!-- Step 1: Gentle Trigger -->
+  <g transform="translate(32, 88)" filter="url(#shadow)">
+    <rect width="130" height="180" rx="8" fill="#FFFFFF" stroke="#DFDACF" stroke-width="1"/>
+    <rect x="0" y="0" width="130" height="6" rx="3" fill="#D9531E"/>
+    <text x="14" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#8C8880">01 • TRIGGER</text>
+    <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#1A1917">Calm Cue</text>
+    <text x="14" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#66635C">User-scheduled non-intrusive notification or intentional tap.</text>
+    <rect x="14" y="132" width="102" height="24" rx="4" fill="#F4F1EB"/>
+    <text x="65" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#59564F" text-anchor="middle">No Streak Guilt</text>
+  </g>
+
+  <!-- Flow Arrow 1 -->
+  <line x1="168" y1="178" x2="198" y2="178" stroke="#8C8880" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Spectrum Selection -->
+  <g transform="translate(204, 88)" filter="url(#shadow)">
+    <rect width="130" height="180" rx="8" fill="#FFFFFF" stroke="#DFDACF" stroke-width="1"/>
+    <rect x="0" y="0" width="130" height="6" rx="3" fill="#D9531E"/>
+    <text x="14" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#8C8880">02 • EMOTION</text>
+    <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#1A1917">Multi-Axis</text>
+    <text x="14" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#66635C">Nuanced emotional tags beyond simplistic 1-5 star happiness.</text>
+    <rect x="14" y="132" width="102" height="24" rx="4" fill="#F4F1EB"/>
+    <text x="65" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#59564F" text-anchor="middle">Nuanced Terms</text>
+  </g>
+
+  <!-- Flow Arrow 2 -->
+  <line x1="340" y1="178" x2="370" y2="178" stroke="#8C8880" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Journal Context -->
+  <g transform="translate(376, 88)" filter="url(#shadow)">
+    <rect width="130" height="180" rx="8" fill="#FFFFFF" stroke="#DFDACF" stroke-width="1"/>
+    <rect x="0" y="0" width="130" height="6" rx="3" fill="#D9531E"/>
+    <text x="14" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#8C8880">03 • REFLECTION</text>
+    <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#1A1917">Context Link</text>
+    <text x="14" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#66635C">Optional micro-prompts linking sleep, work, relations without pressure.</text>
+    <rect x="14" y="132" width="102" height="24" rx="4" fill="#F4F1EB"/>
+    <text x="65" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#59564F" text-anchor="middle">Optional Input</text>
+  </g>
+
+  <!-- Flow Arrow 3 -->
+  <line x1="512" y1="178" x2="542" y2="178" stroke="#8C8880" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: Private Storage -->
+  <g transform="translate(548, 88)" filter="url(#shadow)">
+    <rect width="130" height="180" rx="8" fill="#FFFFFF" stroke="#DFDACF" stroke-width="1"/>
+    <rect x="0" y="0" width="130" height="6" rx="3" fill="#D9531E"/>
+    <text x="14" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#8C8880">04 • VAULT</text>
+    <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#1A1917">Local Encrypt</text>
+    <text x="14" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#66635C">Data encrypted on device. Explicit user permission required for export.</text>
+    <rect x="14" y="132" width="102" height="24" rx="4" fill="#F4F1EB"/>
+    <text x="65" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#59564F" text-anchor="middle">Zero Tracking</text>
+  </g>
+
+  <!-- Flow Arrow 4 -->
+  <line x1="684" y1="178" x2="714" y2="178" stroke="#8C8880" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 5: Insights & Safety -->
+  <g transform="translate(720, 88)" filter="url(#shadow)">
+    <rect width="112" height="180" rx="8" fill="#FFFFFF" stroke="#DFDACF" stroke-width="1"/>
+    <rect x="0" y="0" width="112" height="6" rx="3" fill="#D9531E"/>
+    <text x="12" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#8C8880">05 • VALUE</text>
+    <text x="12" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#1A1917">Patterns</text>
+    <text x="12" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#66635C">Long-term rhythms &amp; 1-tap crisis support.</text>
+    <rect x="12" y="132" width="88" height="24" rx="4" fill="#F4F1EB"/>
+    <text x="56" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#59564F" text-anchor="middle">Crisis Safe Net</text>
+  </g>
+</svg>
