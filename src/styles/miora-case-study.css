@@ -1,0 +1,1094 @@
+/* Scoped styles for /work/miora — harmonized with existing portfolio palette */
+.miora-case-page {
+  background: var(--bg-paper);
+}
+
+.miora-hero {
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.miora-breadcrumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.miora-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--camellia-deep);
+  text-decoration: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--ballet);
+  transition: background-color 0.2s ease;
+}
+
+.miora-back-link:hover {
+  background: var(--ballet-soft);
+}
+
+.miora-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--camellia-deep);
+}
+
+.miora-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.miora-category-line {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5D4F24;
+  background: var(--chiffon-soft);
+  border: 1px solid var(--lichen);
+  display: inline-block;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  margin: 0 0 0.9rem;
+}
+
+.miora-display-title {
+  font-family: 'Fraunces', var(--font-serif);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.45rem;
+  color: var(--ink-primary);
+}
+
+.miora-hero-tagline {
+  font-family: 'Fraunces', var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--camellia-deep);
+  margin: 0 0 1rem;
+}
+
+.miora-hero-summary {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1.35rem;
+  max-width: 56ch;
+}
+
+.miora-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin: 0 0 1.45rem;
+}
+
+.miora-meta-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.miora-meta-card dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--camellia-deep);
+  margin-bottom: 0.25rem;
+}
+
+.miora-meta-card dd {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.miora-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.miora-hero-preview-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+}
+
+.miora-hero-iframe-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #FAF9F6;
+  position: relative;
+  cursor: zoom-in;
+}
+
+.miora-hero-iframe-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #FAF9F6;
+}
+
+.miora-hero-iframe-viewport iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 820px;
+  border: 0;
+  transform: scale(0.42);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.miora-expand-pill {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid var(--ballet);
+  color: var(--camellia-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(43, 35, 38, 0.08);
+}
+
+.miora-section-jumpbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.miora-jump-pill {
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.miora-jump-pill:hover {
+  border-color: var(--camellia);
+  background: var(--ballet-soft);
+  color: var(--camellia-deep);
+}
+
+/* Editorial Cards & Layouts */
+.miora-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.miora-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.miora-four-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.miora-editorial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.3rem, 2.5vw, 1.85rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.miora-editorial-card--tinted {
+  background: linear-gradient(135deg, var(--chiffon-soft) 0%, var(--bg-surface) 100%);
+  border-color: #EBD89D;
+}
+
+.miora-editorial-card h3,
+.miora-persona-pillar h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0 0 0.65rem;
+  color: var(--ink-primary);
+}
+
+.miora-editorial-card p,
+.miora-contribution-card p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+}
+
+.miora-subhead {
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--camellia-deep);
+  margin: 1.25rem 0 0.55rem;
+}
+
+.miora-note-muted {
+  font-size: 0.88rem !important;
+  color: var(--ink-muted) !important;
+  margin-bottom: 0.85rem !important;
+}
+
+.miora-contribution-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.miora-card-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--camellia-deep);
+  margin-bottom: 0.45rem;
+}
+
+.miora-check-list,
+.miora-bullet-list,
+.miora-code-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+}
+
+.miora-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.miora-check-list svg {
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+  color: var(--camellia-deep);
+}
+
+.miora-bullet-list {
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+
+.miora-code-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.miora-code-badge {
+  flex-shrink: 0;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--ballet-soft);
+  border: 1px solid var(--ballet);
+  color: var(--camellia-deep);
+}
+
+/* FigJam Board Figures */
+.miora-board-figure {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.miora-board-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--bg-paper-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: zoom-in;
+}
+
+.miora-board-trigger img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.miora-board-figure figcaption {
+  padding: 0.75rem 0.35rem 0.2rem;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.miora-ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.6rem;
+}
+
+.miora-rating-item {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+}
+
+.miora-rating-item strong {
+  color: var(--camellia-deep);
+}
+
+.miora-opportunities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 0.9rem;
+}
+
+.miora-opp-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+}
+
+.miora-opp-num {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--camellia-deep);
+  margin-bottom: 0.3rem;
+}
+
+/* Persona */
+.miora-persona-quote {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--ballet-soft);
+  border-left: 4px solid var(--camellia);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: 'Fraunces', var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  color: var(--ink-primary);
+}
+
+.miora-persona-pillar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Journey Strip */
+.miora-journey-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.miora-journey-step {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.miora-step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chiffon-soft);
+  border: 1px solid #EAD495;
+  color: #5D4F24;
+  margin-bottom: 0.45rem;
+}
+
+.miora-journey-step h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.3rem;
+}
+
+.miora-journey-step p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* Visual Direction & Original Emotion Wheel */
+.miora-visual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.35rem;
+}
+
+.miora-wheel-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.miora-wheel-svg {
+  width: min(100%, 300px);
+  height: auto;
+}
+
+.miora-wheel-slice {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.miora-wheel-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: #FAF9F6;
+  border: 1px solid #D4C2C6;
+}
+
+.miora-wheel-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #493D40;
+  flex-shrink: 0;
+}
+
+.miora-wheel-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  color: #493D40;
+  margin-right: 0.5rem;
+}
+
+.miora-wheel-hex {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: #685B5E;
+}
+
+.miora-wheel-desc {
+  margin: 0.15rem 0 0 !important;
+  font-size: 0.85rem !important;
+  color: #685B5E !important;
+}
+
+.miora-emotion-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.miora-swatch-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+}
+
+.miora-swatch-color {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(73, 61, 64, 0.22);
+  flex-shrink: 0;
+}
+
+.miora-swatch-tile strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.miora-swatch-tile code {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.miora-accuracy-callout {
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--lichen-soft);
+  border: 1px solid var(--lichen);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.miora-accuracy-callout p {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+}
+
+/* Design System Section */
+.miora-surface-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.miora-surface-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+}
+
+.miora-surface-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(73, 61, 64, 0.22);
+  flex-shrink: 0;
+}
+
+.miora-token-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.miora-type-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.miora-type-sample {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: #FAF9F6;
+  border: 1px solid #D4C2C6;
+}
+
+.miora-type-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #685B5E;
+  margin-bottom: 0.3rem;
+}
+
+.miora-type-sample small {
+  color: #685B5E;
+  font-size: 0.75rem;
+}
+
+.miora-font-display {
+  font-family: 'Fraunces', serif !important;
+  font-size: 1.55rem !important;
+  font-weight: 600;
+  color: #493D40 !important;
+  margin: 0 0 0.25rem !important;
+}
+
+.miora-font-body {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.96rem !important;
+  color: #493D40 !important;
+  margin: 0 0 0.25rem !important;
+}
+
+.miora-font-hand {
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.35rem !important;
+  color: #493D40 !important;
+  margin: 0 0 0.25rem !important;
+}
+
+.miora-ds-sheet {
+  background: #FAF9F6;
+  border: 1px solid #D4C2C6;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.35rem;
+}
+
+.miora-ds-block h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #685B5E;
+  margin: 0 0 0.75rem;
+}
+
+.miora-ds-navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #FFFFFF;
+  border: 1px solid #D4C2C6;
+  border-radius: 16px;
+  padding: 0.8rem 1.15rem;
+}
+
+.miora-ds-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #493D40;
+}
+
+.miora-ds-navlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  color: #685B5E;
+}
+
+.miora-ds-navlinks span {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+.miora-ds-navlinks span.is-active {
+  background: #F1DEE2;
+  color: #392D30;
+  font-weight: 600;
+}
+
+.miora-ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.miora-btn-primary {
+  padding: 0.62rem 1.25rem;
+  border-radius: 999px;
+  border: 0;
+  background: #493D40;
+  color: #FAF9F6;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.miora-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid #D4C2C6;
+  background: #FFFFFF;
+  color: #493D40;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.miora-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1px dashed #D4C2C6;
+  background: #F5F3EE;
+  color: #685B5E;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.miora-emotion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid #D4C2C6;
+  background: #FFFFFF;
+  color: #493D40;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.miora-emotion-chip.is-selected {
+  border-color: #493D40;
+  background: #F1DEE2;
+  font-weight: 600;
+}
+
+.miora-chip-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(73, 61, 64, 0.35);
+}
+
+.miora-ds-sample-card {
+  background: #FFFFFF;
+  border: 1px solid #D4C2C6;
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+}
+
+.miora-ds-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.miora-ds-inputs {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.miora-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #FFFFFF;
+  border: 1px solid #D4C2C6;
+  border-radius: 12px;
+  padding: 0.5rem 0.85rem;
+  color: #685B5E;
+}
+
+.miora-input-wrap input,
+.miora-ds-inputs textarea {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #493D40;
+}
+
+.miora-ds-inputs textarea {
+  background: #FFFFFF;
+  border: 1px solid #D4C2C6;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  resize: vertical;
+}
+
+/* Final 8 Google Stitch Screens Gallery */
+.miora-screens-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.miora-screen-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.miora-screen-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.miora-screen-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: #FAF9F6;
+  overflow: hidden;
+  position: relative;
+  cursor: zoom-in;
+}
+
+.miora-screen-iframe-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.miora-screen-iframe-box iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 820px;
+  border: 0;
+  transform: scale(0.39);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.miora-screen-meta {
+  padding: 0.85rem 0.35rem 0.25rem;
+}
+
+.miora-screen-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--camellia-deep);
+}
+
+.miora-screen-meta h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0.15rem 0 0.3rem;
+  color: var(--ink-primary);
+}
+
+.miora-screen-meta p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+}
+
+/* Prototype Banner */
+.miora-prototype-banner {
+  background: linear-gradient(135deg, var(--ballet-soft) 0%, var(--chiffon-soft) 100%);
+  border: 1px solid var(--ballet);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.65rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.miora-prototype-cta {
+  padding: 0.95rem 1.75rem;
+  font-size: 0.98rem;
+}
+
+.miora-future-card {
+  background: linear-gradient(135deg, var(--chiffon-soft) 0%, var(--bg-surface) 100%);
+}
+
+.miora-future-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.miora-future-head h3 {
+  margin: 0;
+}
+
+/* Stitch Modal */
+.stitch-modal-panel {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(43, 35, 38, 0.28);
+  width: 100%;
+  max-width: 1120px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  gap: 0.85rem;
+}
+
+.stitch-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stitch-modal-title {
+  font-family: 'Fraunces', var(--font-serif);
+  font-size: 1.5rem;
+  margin: 0.1rem 0 0;
+}
+
+.stitch-modal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stitch-viewport-toggle {
+  display: inline-flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.stitch-vp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stitch-vp-btn.is-active {
+  background: var(--camellia-deep);
+  color: var(--bg-paper);
+}
+
+.stitch-modal-stage {
+  flex: 1;
+  min-height: 460px;
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.stitch-modal-frame-wrap {
+  width: 100%;
+  height: 64vh;
+  min-height: 440px;
+  background: #FAF9F6;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  transition: width 0.25s ease;
+}
+
+.stitch-modal-frame-wrap.is-mobile {
+  width: 390px;
+  max-width: 100%;
+}
+
+.stitch-modal-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.stitch-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.stitch-modal-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.stitch-modal-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .miora-hero-grid,
+  .miora-two-col,
+  .miora-three-col,
+  .miora-four-col,
+  .miora-visual-grid,
+  .miora-screens-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .miora-meta-grid,
+  .miora-emotion-swatches {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Resources — Miora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493D40',
+        'on-primary': '#FAF9F6',
+        'primary-container': '#F1DEE2',
+        'on-primary-container': '#392D30',
+        'secondary': '#685B5E',
+        'on-secondary': '#FAF9F6',
+        'secondary-container': '#EBE0E1',
+        'on-secondary-container': '#352F30',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EE',
+        'surface-container': '#EDEAE3',
+        'surface-container-high': '#E4DFD6',
+        'on-surface': '#493D40',
+        'on-surface-variant': '#685B5E',
+        'outline': '#827377',
+        'outline-variant': '#D4C2C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'emotion-joy': '#FFF435',
+        'emotion-anger': '#FE0211',
+        'emotion-anxiety': '#F4B16B',
+        'emotion-disgust': '#2DA75E',
+        'emotion-envy': '#8EE6D8',
+        'emotion-sadness': '#79B2E9',
+        'emotion-ennui': '#DD7CFF',
+        'emotion-fear': '#BDADD4',
+        'emotion-embarrassment': '#FFA6DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'wheel-select': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wheel-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wheel-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Authenticated App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../journal-home/JournalHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full pr-2">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#F1DEE2" stroke="#493D40" stroke-width="1.75"></circle>
+            <path d="M11 21C13 15 17 12 24 12C23 18 19 23 11 21Z" fill="#FFF435" stroke="#493D40" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="24.5" cy="23.5" r="2.5" fill="#79B2E9" stroke="#493D40" stroke-width="1.25"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Miora</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="../journal-home/JournalHome.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Journal</a>
+          <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Visualisation</a>
+          <a href="../solvea/Solvea.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Solvea</a>
+          <a href="../therapist/Therapist.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Therapist</a>
+          <a href="../help-resources/HelpResources.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-body text-label-sm" data-design-text-token="label-sm">Help &amp; Resources</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing-page/LandingPage.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span>Maya</span>
+          </a>
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).hidden = !document.getElementById(&#39;mobile-nav&#39;).hidden" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../journal-home/JournalHome.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Journal</a>
+        <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Visualisation</a>
+        <a href="../solvea/Solvea.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Solvea</a>
+        <a href="../therapist/Therapist.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Therapist</a>
+        <a href="../help-resources/HelpResources.html" aria-current="page" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg">Help &amp; Resources</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">you don&#39;t have to carry it alone</span>
+        <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Help &amp; Resources</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Immediate support, crisis helplines, and calm grounding exercises—always available here whenever you need them.
+        </p>
+      </section>
+
+      <!-- Emergency Helplines -->
+      <section aria-labelledby="helplines-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="helplines-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Immediate support &amp; helplines</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">US &amp; Canada • 24/7 Free</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">988 Suicide &amp; Crisis Lifeline</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Call or text 988 for free, confidential support from a trained crisis counsellor.</p>
+            </div>
+            <a href="tel:988" class="inline-flex items-center justify-center py-2.5 px-gutter-md rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container">Call or text 988</a>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">UK • 24/7 Free</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Samaritans</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Whatever you&#39;re going through, call 116 123 to talk to someone anytime.</p>
+            </div>
+            <a href="tel:116123" class="inline-flex items-center justify-center py-2.5 px-gutter-md rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low">Call 116 123</a>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Text Support • 24/7</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Crisis Text Line</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Text HOME to 741741 (US/CA) or 85258 (UK) to connect via text message.</p>
+            </div>
+            <span class="inline-flex items-center justify-center py-2.5 px-gutter-md rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm">Text HOME to 741741</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Breathing & Grounding Exercises -->
+      <section id="breathing" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- 4-7-8 Breathing -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">4-7-8 Breathing space</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Follow the gentle pace below whenever your chest feels tight.</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center py-gutter-lg gap-gutter-md bg-surface-container-low border border-outline-variant rounded-xl">
+            <div id="breath-circle" class="w-32 h-32 rounded-full bg-emotion-envy border-2 border-primary flex items-center justify-center transition-transform duration-surface-enter">
+              <span id="breath-phase" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ready</span>
+            </div>
+            <p id="breath-instruction" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap start to begin a slow cycle</p>
+            <button type="button" onclick="toggleBreathing()" id="breath-btn" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container">
+              Start breathing
+            </button>
+          </div>
+        </article>
+
+        <!-- 5-4-3-2-1 Grounding -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">5-4-3-2-1 Grounding</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Check off each sense gently to anchor yourself in the room.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">5 things you can see around you</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4 things you can physically feel</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">3 things you can hear right now</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">2 things you can smell</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-3 rounded-lg bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">1 kind thing you can tell yourself</span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-gutter-lg mt-gutter-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Miora — A little space to feel. If you are in immediate danger, please call local emergency services.
+        </p>
+        <a href="../journal-home/JournalHome.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">Back to Journal</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let breathTimer = null;
+    let breathRunning = false;
+    const steps = [
+      { phase: 'Inhale', note: 'Breathe in gently for 4 seconds', scale: 'scale(1.12)' },
+      { phase: 'Hold', note: 'Rest softly for 7 seconds', scale: 'scale(1.12)' },
+      { phase: 'Exhale', note: 'Let it go slowly for 8 seconds', scale: 'scale(0.92)' }
+    ];
+    let stepIdx = 0;
+
+    function toggleBreathing() {
+      const btn = document.getElementById('breath-btn');
+      const circle = document.getElementById('breath-circle');
+      const phaseEl = document.getElementById('breath-phase');
+      const noteEl = document.getElementById('breath-instruction');
+
+      if (breathRunning) {
+        clearInterval(breathTimer);
+        breathRunning = false;
+        btn.textContent = 'Start breathing';
+        phaseEl.textContent = 'Ready';
+        noteEl.textContent = 'Tap start to begin a slow cycle';
+        circle.style.transform = 'scale(1)';
+        return;
+      }
+
+      breathRunning = true;
+      btn.textContent = 'Pause';
+      const applyStep = () => {
+        const s = steps[stepIdx % steps.length];
+        phaseEl.textContent = s.phase;
+        noteEl.textContent = s.note;
+        circle.style.transform = s.scale;
+        stepIdx++;
+      };
+      applyStep();
+      breathTimer = setInterval(applyStep, 4000);
+    }
+  </script>
+
+
+</body></html>

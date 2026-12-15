@@ -98,31 +98,32 @@ export const TOOLKIT_GROUPS = [
 export const CASE_STUDIES = [
   {
     id: 'miora',
+    slug: '/work/miora',
     title: 'Miora',
-    subtitle: 'AI-Powered Emotional Wellbeing Platform',
-    status: 'Working Prototype + UX Research',
-    category: 'Product Design & Full-Stack ML',
+    subtitle: 'A little space to feel.',
+    status: 'Featured UX/UI Case Study',
+    category: 'UX/UI Design | Product Design | UX Research | AI-assisted Prototyping',
     summary:
-      'A five-module emotional wellbeing web app combining emotion-tagged journaling, mood-trend views, support recommendations, and helpline access—paired with early UX research on privacy clarity and user control.',
-    role: 'End-to-End Designer & Developer',
-    technologies: ['Python', 'Flask', 'scikit-learn (TF-IDF + Naive Bayes)', 'JavaScript', 'Chart.js'],
-    problem:
-      'People reflecting on personal thoughts often hesitate when a platform hides how data is handled, presents automated emotion labels as fixed verdicts, or displays mood trends without dates or plain-language context.',
-    process:
-      'Built a Flask API and NLP classifier across six emotions, then collected four asynchronous questionnaire responses (P01–P04) to identify key trust and usability gaps before refining the reflection flow.',
-    outcome:
-      'Defined four concrete UX improvements: pre-write data-handling notices, optional and correctable emotion estimates (“Change label” / “Skip analysis”), dated non-judgmental pattern charts, and explicit AI scope alongside verified helpline filters.',
+      'An emotional well-being and self-reflection platform that helps users journal privately, optionally explore emotion predictions, understand emotional patterns, and discover supportive resources.',
+    role: 'UX/UI Designer, UX Researcher & Product Builder',
+    tools: 'FigJam, Figma, Google Stitch (AI-assisted Prototyping), Python & Flask',
+    technologies: ['FigJam', 'Figma', 'Google Stitch', 'Python / Flask', 'scikit-learn'],
+    previewFrameSrc: '/Miora-images/landing_page.html',
     highlights: [
-      'Five connected modules: Analyze, Journal, Mood Tracker, AI Assistant, and Help & Resources.',
-      'Reframed emotion predictions as editable suggestions with an explicit Skip analysis option.',
-      'Added clear assistant boundaries stating it is not a therapist, diagnosis service, or emergency tool.',
+      'Exploratory discovery survey (6 respondents), persona, user journey, and IA mapped in FigJam.',
+      'Original nine-emotion visual identity paired transparently with a six-class ML classifier.',
+      'Privacy-first design separating journaling from optional AI analysis and requiring consent for therapist sharing.',
     ],
   },
+];
+
+// Preserved internally (unfinished project hidden from public portfolio)
+export const ARCHIVED_CASE_STUDIES = [
   {
     id: 'mindstride',
     title: 'MindStride',
     subtitle: 'Integrated Learning & Wellbeing Web App',
-    status: 'Functional Web App',
+    status: 'Unfinished — Archived',
     category: 'Front-End & Workflow Design',
     summary:
       'A single-page student productivity web app that brings study planning, focus sessions, and structured wellness breaks together in one calm interface.',

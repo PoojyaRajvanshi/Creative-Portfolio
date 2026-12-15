@@ -1,6 +1,11 @@
 import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="container">
@@ -10,7 +15,8 @@ export default function Footer() {
           </div>
 
           <a
-            href="#home"
+            href="#top"
+            onClick={scrollToTop}
             className="btn-secondary"
             style={{ padding: '0.45rem 0.95rem', fontSize: '0.83rem' }}
           >

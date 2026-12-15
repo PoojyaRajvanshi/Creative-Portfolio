@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Therapist — Miora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493D40',
+        'on-primary': '#FAF9F6',
+        'primary-container': '#F1DEE2',
+        'on-primary-container': '#392D30',
+        'secondary': '#685B5E',
+        'on-secondary': '#FAF9F6',
+        'secondary-container': '#EBE0E1',
+        'on-secondary-container': '#352F30',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EE',
+        'surface-container': '#EDEAE3',
+        'surface-container-high': '#E4DFD6',
+        'on-surface': '#493D40',
+        'on-surface-variant': '#685B5E',
+        'outline': '#827377',
+        'outline-variant': '#D4C2C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'emotion-joy': '#FFF435',
+        'emotion-anger': '#FE0211',
+        'emotion-anxiety': '#F4B16B',
+        'emotion-disgust': '#2DA75E',
+        'emotion-envy': '#8EE6D8',
+        'emotion-sadness': '#79B2E9',
+        'emotion-ennui': '#DD7CFF',
+        'emotion-fear': '#BDADD4',
+        'emotion-embarrassment': '#FFA6DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'wheel-select': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wheel-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wheel-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Authenticated App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../journal-home/JournalHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full pr-2">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#F1DEE2" stroke="#493D40" stroke-width="1.75"></circle>
+            <path d="M11 21C13 15 17 12 24 12C23 18 19 23 11 21Z" fill="#FFF435" stroke="#493D40" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="24.5" cy="23.5" r="2.5" fill="#79B2E9" stroke="#493D40" stroke-width="1.25"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Miora</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="../journal-home/JournalHome.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Journal</a>
+          <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Visualisation</a>
+          <a href="../solvea/Solvea.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Solvea</a>
+          <a href="../therapist/Therapist.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-body text-label-sm" data-design-text-token="label-sm">Therapist</a>
+          <a href="../help-resources/HelpResources.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Help &amp; Resources</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing-page/LandingPage.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span>Maya</span>
+          </a>
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).hidden = !document.getElementById(&#39;mobile-nav&#39;).hidden" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../journal-home/JournalHome.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Journal</a>
+        <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Visualisation</a>
+        <a href="../solvea/Solvea.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Solvea</a>
+        <a href="../therapist/Therapist.html" aria-current="page" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg">Therapist</a>
+        <a href="../help-resources/HelpResources.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Help &amp; Resources</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">human care, always on your terms</span>
+        <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Browse Therapists</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Your journal entries are never shared with a professional by default. Browsing or requesting a connection does not grant journal access—you control explicit consent separately.
+        </p>
+      </section>
+
+      <!-- Main Grid: Professional Profiles + Explicit Consent & Revoke Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Therapist Profiles -->
+        <section class="lg:col-span-7 grid grid-cols-1 gap-gutter-md" aria-label="Therapist profiles">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-emotion-envy border border-primary flex items-center justify-center font-headline text-headline-sm text-on-surface shrink-0">CV</div>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Dr. Clara Vance</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Integrative &amp; Narrative Therapist • Online &amp; In-Person</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Accepting clients</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Specialises in gentle self-reflection, anxiety navigation, and creative expression for adults.
+            </p>
+            <footer class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="selectTherapist(&#39;Dr. Clara Vance&#39;)" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request connection</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-emotion-sadness border border-primary flex items-center justify-center font-headline text-headline-sm text-on-surface shrink-0">MO</div>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Mateo Ortiz, LCSW</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Compassion-Focused Therapy • Online</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Accepting clients</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Supports people navigating life transitions, grief, and burnout with warm, collaborative pacing.
+            </p>
+            <footer class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="selectTherapist(&#39;Mateo Ortiz, LCSW&#39;)" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request connection</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Explicit Consent & Access Control Panel -->
+        <aside class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Journal sharing &amp; consent</h2>
+              <p id="selected-therapist-label" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Selected: Dr. Clara Vance</p>
+            </div>
+            <span id="access-badge" class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface" data-design-text-token="label-sm">
+              Private (not shared)
+            </span>
+          </div>
+
+          <div id="connection-notice" hidden class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md">
+            <p id="connection-notice-text" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"></p>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <p class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">What would be shared if you consent:</p>
+            <ul class="list-disc pl-5 font-body text-body-sm text-on-surface-variant flex flex-col gap-1">
+              <li>Only entries you explicitly mark to share</li>
+              <li>Optional emotion labels you saved</li>
+              <li>Never your private unshared drafts</li>
+            </ul>
+          </div>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input id="consent-checkbox" type="checkbox" class="rounded border-outline text-primary focus:ring-primary shrink-0">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              I understand what is shared and give explicit consent for <strong id="consent-name">Dr. Clara Vance</strong> to view my selected journal records.
+            </span>
+          </label>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="grantConsent()" class="w-full py-3 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Confirm sharing consent</span>
+            </button>
+            <button type="button" id="revoke-btn" onclick="revokeConsent()" class="w-full py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant text-error font-body text-label-lg hover:bg-error-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Revoke access</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-gutter-lg mt-gutter-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Miora — A little space to feel. You can revoke therapist access at any time.
+        </p>
+        <a href="../help-resources/HelpResources.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">Help &amp; Resources</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let activeTherapist = 'Dr. Clara Vance';
+    let isShared = false;
+
+    function selectTherapist(name) {
+      activeTherapist = name;
+      document.getElementById('selected-therapist-label').textContent = 'Selected: ' + name;
+      document.getElementById('consent-name').textContent = name;
+      const notice = document.getElementById('connection-notice');
+      notice.hidden = false;
+      document.getElementById('connection-notice-text').textContent = `Connection request prepared for ${name}. Your journal remains private unless you grant consent below.`;
+    }
+
+    function grantConsent() {
+      const checked = document.getElementById('consent-checkbox').checked;
+      const notice = document.getElementById('connection-notice');
+      notice.hidden = false;
+      if (!checked) {
+        document.getElementById('connection-notice-text').textContent = 'Please tick the consent box above to confirm you understand what will be shared.';
+        return;
+      }
+      isShared = true;
+      document.getElementById('access-badge').textContent = 'Shared (consent active)';
+      document.getElementById('connection-notice-text').textContent = `Explicit consent recorded for ${activeTherapist}. You can revoke this access anytime.`;
+    }
+
+    function revokeConsent() {
+      isShared = false;
+      document.getElementById('consent-checkbox').checked = false;
+      document.getElementById('access-badge').textContent = 'Private (not shared)';
+      const notice = document.getElementById('connection-notice');
+      notice.hidden = false;
+      document.getElementById('connection-notice-text').textContent = `Access revoked for ${activeTherapist}. Your journal records are private again.`;
+    }
+  </script>
+
+
+</body></html>

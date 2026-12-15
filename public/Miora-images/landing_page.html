@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miora — A little space to feel.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493D40',
+        'on-primary': '#FAF9F6',
+        'primary-container': '#F1DEE2',
+        'on-primary-container': '#392D30',
+        'secondary': '#685B5E',
+        'on-secondary': '#FAF9F6',
+        'secondary-container': '#EBE0E1',
+        'on-secondary-container': '#352F30',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EE',
+        'surface-container': '#EDEAE3',
+        'surface-container-high': '#E4DFD6',
+        'on-surface': '#493D40',
+        'on-surface-variant': '#685B5E',
+        'outline': '#827377',
+        'outline-variant': '#D4C2C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'emotion-joy': '#FFF435',
+        'emotion-anger': '#FE0211',
+        'emotion-anxiety': '#F4B16B',
+        'emotion-disgust': '#2DA75E',
+        'emotion-envy': '#8EE6D8',
+        'emotion-sadness': '#79B2E9',
+        'emotion-ennui': '#DD7CFF',
+        'emotion-fear': '#BDADD4',
+        'emotion-embarrassment': '#FFA6DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'wheel-select': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wheel-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wheel-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .wheel-slice { cursor: pointer; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease-out; transform-box: fill-box; transform-origin: center; }
+    .wheel-slice:hover { filter: brightness(0.97); }
+    .wheel-slice:focus-visible { outline: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full pr-2">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#F1DEE2" stroke="#493D40" stroke-width="1.75"></circle>
+            <path d="M11 21C13 15 17 12 24 12C23 18 19 23 11 21Z" fill="#FFF435" stroke="#493D40" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="24.5" cy="23.5" r="2.5" fill="#79B2E9" stroke="#493D40" stroke-width="1.25"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Miora</span>
+        </a>
+
+        <nav aria-label="Landing navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#emotion-wheel-section" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Emotion wheel</a>
+          <a href="../help-resources/HelpResources.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Help &amp; Resources</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openAuthModal(&#39;login&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Log In</span>
+          </button>
+          <button type="button" onclick="openAuthModal(&#39;signup&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Hero & Central Emotional Wheel -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">welcome to your quiet sketchbook</span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              A little space to feel.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Miora is a calm, illustrated journal for noticing how you feel without judgment. Write freely, explore your emotions on the nine-colour wheel, and revisit patterns over time—at your own pace.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button type="button" onclick="openAuthModal(&#39;signup&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-lg">Get Started</span>
+              </button>
+              <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="inline-flex items-center justify-center px-gutter-lg py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Log In</span>
+              </button>
+            </div>
+
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md text-on-surface-variant">
+              <a href="../journal-home/JournalHome.html" class="inline-flex items-center gap-gutter-xs font-body text-body-sm underline underline-offset-4 hover:text-on-surface" data-design-text-token="body-sm">
+                <span>Preview Journal Home directly</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Central Nine-Segment Emotional Wheel -->
+          <div id="emotion-wheel-section" class="lg:col-span-7 flex flex-col items-center gap-gutter-lg">
+            <div class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col items-center gap-gutter-md">
+              <div class="w-full flex items-center justify-between gap-gutter-sm">
+                <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">tap a feeling to explore</span>
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">9 emotions</span>
+              </div>
+
+              <!-- Interactive SVG Wheel -->
+              <div class="w-full max-w-sm aspect-square flex items-center justify-center">
+                <svg id="miora-wheel" viewBox="0 0 440 440" class="w-full h-full overflow-visible" role="group" aria-label="Nine-emotion interactive wheel"></svg>
+              </div>
+
+              <!-- Selected Emotion Detail Strip -->
+              <div id="selected-emotion-panel" class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span id="selected-swatch" class="w-10 h-10 rounded-full border border-primary shrink-0 bg-emotion-joy" aria-hidden="true"></span>
+                  <div>
+                    <div class="flex items-center gap-gutter-sm">
+                      <h2 id="selected-name" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Joy</h2>
+                      <span id="selected-hex" class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">#FFF435</span>
+                    </div>
+                    <p id="selected-desc" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Warmth, lightness, and small moments worth savouring.
+                    </p>
+                  </div>
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">Self-reflection only</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Gentle Feature Overview -->
+      <section class="border-t border-outline-variant bg-surface-container-low py-gutter-xl">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">menu_book</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Journal first, always</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Your words belong to you. Save entries privately anytime—AI emotion analysis is completely optional.
+            </p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">palette</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Nine-emotion identity</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Explore feelings through an expressive nine-colour palette and gentle daily, weekly, monthly, and yearly views.
+            </p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">volunteer_activism</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Support on your terms</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Reflect with Solvea, browse therapists with explicit revocable consent, or open Help &amp; Resources in one tap.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface py-gutter-lg">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Miora — A little space to feel. Not a medical or diagnostic service.
+        </p>
+        <a href="../help-resources/HelpResources.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">
+          Need immediate support? Open Help &amp; Resources
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Authentication Modal (Landing -> Auth -> Journal Home) -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-primary/40">
+    <div role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">step inside</span>
+          <h2 id="auth-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create your space</h2>
+        </div>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close authentication dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-surface-container-low border border-outline-variant">
+        <button id="tab-signup" type="button" onclick="switchAuthTab(&#39;signup&#39;)" class="py-2 rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-state-change">Get Started</button>
+        <button id="tab-login" type="button" onclick="switchAuthTab(&#39;login&#39;)" class="py-2 rounded-full text-on-surface-variant font-body text-label-sm transition-colors duration-state-change">Log In</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-gutter-md">
+        <label id="name-field-wrap" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">First name</span>
+          <input id="auth-name" type="text" value="Maya" placeholder="Maya" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Email</span>
+          <input type="email" value="maya@miora.space" required class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Password</span>
+          <input type="password" value="••••••••" required class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <button type="submit" id="auth-submit-btn" class="mt-gutter-xs w-full py-3 rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Enter my journal</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const EMOTIONS = [
+      { id: 'joy', name: 'Joy', hex: '#FFF435', desc: 'Warmth, lightness, and small moments worth savouring.', face: 'smile' },
+      { id: 'anxiety', name: 'Anxiety', hex: '#F4B16B', desc: 'A busy mind anticipating what comes next.', face: 'worried' },
+      { id: 'anger', name: 'Anger', hex: '#FE0211', desc: 'Hot energy signalling a boundary or unmet need.', face: 'angry' },
+      { id: 'disgust', name: 'Disgust', hex: '#2DA75E', desc: 'A clear sense of what feels off or unwelcome.', face: 'disgust' },
+      { id: 'envy', name: 'Envy', hex: '#8EE6D8', desc: 'Noticing something you wish were yours too.', face: 'envy' },
+      { id: 'sadness', name: 'Sadness', hex: '#79B2E9', desc: 'Quiet heaviness asking for tenderness and rest.', face: 'sad' },
+      { id: 'ennui', name: 'Ennui', hex: '#DD7CFF', desc: 'Restless stillness when nothing quite sparks.', face: 'ennui' },
+      { id: 'fear', name: 'Fear', hex: '#BDADD4', desc: 'A cautious alert asking you to slow down and check in.', face: 'fear' },
+      { id: 'embarrassment', name: 'Embarrassment', hex: '#FFA6DC', desc: 'Flushed cheeks and a wish to tuck away.', face: 'blush' }
+    ];
+
+    let selectedId = 'joy';
+
+    function faceSvg(face, cx, cy) {
+      const ink = '#493D40';
+      if (face === 'smile') return `<circle cx="${cx-6}" cy="${cy-4}" r="2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-4}" r="2" fill="${ink}"/><path d="M${cx-7} ${cy+3} Q${cx} ${cy+10} ${cx+7} ${cy+3}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (face === 'worried') return `<circle cx="${cx-6}" cy="${cy-4}" r="2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-4}" r="2" fill="${ink}"/><path d="M${cx-7} ${cy+5} Q${cx-3} ${cy+2} ${cx} ${cy+5} T${cx+7} ${cy+5}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (face === 'angry') return `<path d="M${cx-9} ${cy-7} L${cx-3} ${cy-4} M${cx+9} ${cy-7} L${cx+3} ${cy-4}" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/><circle cx="${cx-5}" cy="${cy-2}" r="1.8" fill="#FAF9F6"/><circle cx="${cx+5}" cy="${cy-2}" r="1.8" fill="#FAF9F6"/><path d="M${cx-6} ${cy+6} Q${cx} ${cy+2} ${cx+6} ${cy+6}" stroke="#FAF9F6" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (face === 'disgust') return `<path d="M${cx-8} ${cy-4} L${cx-3} ${cy-3} M${cx+3} ${cy-3} L${cx+8} ${cy-4}" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/><path d="M${cx-5} ${cy+5} Q${cx} ${cy+2} ${cx+6} ${cy+6}" stroke="#FAF9F6" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (face === 'envy') return `<circle cx="${cx-6}" cy="${cy-3}" r="2.2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-3}" r="2.2" fill="${ink}"/><path d="M${cx-5} ${cy+5} L${cx+5} ${cy+4}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+      if (face === 'sad') return `<circle cx="${cx-6}" cy="${cy-4}" r="2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-4}" r="2" fill="${ink}"/><path d="M${cx-6} ${cy+7} Q${cx} ${cy+1} ${cx+6} ${cy+7}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      if (face === 'ennui') return `<path d="M${cx-8} ${cy-3} L${cx-3} ${cy-3} M${cx+3} ${cy-3} L${cx+8} ${cy-3}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M${cx-4} ${cy+5} L${cx+4} ${cy+5}" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+      if (face === 'fear') return `<circle cx="${cx-6}" cy="${cy-4}" r="2.4" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-4}" r="2.4" fill="${ink}"/><ellipse cx="${cx}" cy="${cy+5}" rx="3.5" ry="4.5" fill="none" stroke="${ink}" stroke-width="2"/>`;
+      return `<circle cx="${cx-6}" cy="${cy-4}" r="1.8" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-4}" r="1.8" fill="${ink}"/><circle cx="${cx-9}" cy="${cy+1}" r="2.5" fill="#FE0211" opacity="0.25"/><circle cx="${cx+9}" cy="${cy+1}" r="2.5" fill="#FE0211" opacity="0.25"/><path d="M${cx-4} ${cy+5} Q${cx} ${cy+7} ${cx+4} ${cy+5}" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    }
+
+    function renderWheel() {
+      const svg = document.getElementById('miora-wheel');
+      const cx = 220, cy = 220, rOuter = 175, rInner = 62;
+      const step = (2 * Math.PI) / EMOTIONS.length;
+      let html = '';
+
+      EMOTIONS.forEach((em, idx) => {
+        const startAngle = -Math.PI / 2 + idx * step;
+        const endAngle = startAngle + step;
+        const midAngle = (startAngle + endAngle) / 2;
+
+        const isSelected = em.id === selectedId;
+        const pop = isSelected ? 10 : 0;
+        const ox = Math.cos(midAngle) * pop;
+        const oy = Math.sin(midAngle) * pop;
+
+        const x1 = cx + rOuter * Math.cos(startAngle);
+        const y1 = cy + rOuter * Math.sin(startAngle);
+        const x2 = cx + rOuter * Math.cos(endAngle);
+        const y2 = cy + rOuter * Math.sin(endAngle);
+        const x3 = cx + rInner * Math.cos(endAngle);
+        const y3 = cy + rInner * Math.sin(endAngle);
+        const x4 = cx + rInner * Math.cos(startAngle);
+        const y4 = cy + rInner * Math.sin(startAngle);
+
+        const d = `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rInner} ${rInner} 0 0 0 ${x4} ${y4} Z`;
+
+        const faceR = 118;
+        const fx = cx + faceR * Math.cos(midAngle);
+        const fy = cy + faceR * Math.sin(midAngle);
+
+        const labelR = 198;
+        const lx = cx + labelR * Math.cos(midAngle);
+        const ly = cy + labelR * Math.sin(midAngle);
+
+        html += `
+          <g class="wheel-slice" tabindex="0" role="button" aria-label="${em.name} (${em.hex})" aria-pressed="${isSelected}"
+             transform="translate(${ox.toFixed(1)}, ${oy.toFixed(1)})"
+             onclick="selectEmotion('${em.id}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEmotion('${em.id}')}">
+            <path d="${d}" fill="${em.hex}" stroke="#493D40" stroke-width="${isSelected ? 3 : 1.5}" stroke-linejoin="round"/>
+            <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="18" fill="${(em.id === 'anger' || em.id === 'disgust') ? 'rgba(73,61,64,0.22)' : 'rgba(250,249,246,0.65)'}"/>
+            ${faceSvg(em.face, Number(fx.toFixed(1)), Number(fy.toFixed(1)))}
+          </g>
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+                fill="#493D40" font-family="DM Sans, sans-serif" font-size="12" font-weight="${isSelected ? '600' : '500'}">
+            ${em.name}
+          </text>
+        `;
+      });
+
+      html += `
+        <circle cx="${cx}" cy="${cy}" r="${rInner - 4}" fill="#FAF9F6" stroke="#493D40" stroke-width="1.5"/>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#493D40" font-family="Fraunces, serif" font-size="16" font-weight="600">Miora</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#685B5E" font-family="Caveat, cursive" font-size="15">feelings</text>
+      `;
+
+      svg.innerHTML = html;
+    }
+
+    function selectEmotion(id) {
+      selectedId = id;
+      const em = EMOTIONS.find(e => e.id === id);
+      if (!em) return;
+      document.getElementById('selected-swatch').style.backgroundColor = em.hex;
+      document.getElementById('selected-name').textContent = em.name;
+      document.getElementById('selected-hex').textContent = em.hex;
+      document.getElementById('selected-desc').textContent = em.desc;
+      renderWheel();
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById('auth-modal').hidden = false;
+      switchAuthTab(mode);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+    }
+
+    function switchAuthTab(mode) {
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-modal-title').textContent = isSignup ? 'Create your space' : 'Welcome back';
+      document.getElementById('name-field-wrap').hidden = !isSignup;
+      document.getElementById('tab-signup').className = isSignup
+        ? 'py-2 rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-state-change'
+        : 'py-2 rounded-full text-on-surface-variant font-body text-label-sm transition-colors duration-state-change';
+      document.getElementById('tab-login').className = !isSignup
+        ? 'py-2 rounded-full bg-primary text-on-primary font-body text-label-sm transition-colors duration-state-change'
+        : 'py-2 rounded-full text-on-surface-variant font-body text-label-sm transition-colors duration-state-change';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('auth-name').value.trim() || 'Maya';
+      try {
+        localStorage.setItem('miora_user_name', nameVal);
+      } catch (err) {}
+      window.location.href = '../journal-home/JournalHome.html';
+    }
+
+    renderWheel();
+  </script>
+
+
+</body></html>

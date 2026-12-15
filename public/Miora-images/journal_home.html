@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Home — Miora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493D40',
+        'on-primary': '#FAF9F6',
+        'primary-container': '#F1DEE2',
+        'on-primary-container': '#392D30',
+        'secondary': '#685B5E',
+        'on-secondary': '#FAF9F6',
+        'secondary-container': '#EBE0E1',
+        'on-secondary-container': '#352F30',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EE',
+        'surface-container': '#EDEAE3',
+        'surface-container-high': '#E4DFD6',
+        'on-surface': '#493D40',
+        'on-surface-variant': '#685B5E',
+        'outline': '#827377',
+        'outline-variant': '#D4C2C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'emotion-joy': '#FFF435',
+        'emotion-anger': '#FE0211',
+        'emotion-anxiety': '#F4B16B',
+        'emotion-disgust': '#2DA75E',
+        'emotion-envy': '#8EE6D8',
+        'emotion-sadness': '#79B2E9',
+        'emotion-ennui': '#DD7CFF',
+        'emotion-fear': '#BDADD4',
+        'emotion-embarrassment': '#FFA6DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'wheel-select': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wheel-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wheel-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .wheel-slice { cursor: pointer; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Authenticated App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../journal-home/JournalHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full pr-2">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#F1DEE2" stroke="#493D40" stroke-width="1.75"></circle>
+            <path d="M11 21C13 15 17 12 24 12C23 18 19 23 11 21Z" fill="#FFF435" stroke="#493D40" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="24.5" cy="23.5" r="2.5" fill="#79B2E9" stroke="#493D40" stroke-width="1.25"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Miora</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="../journal-home/JournalHome.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-body text-label-sm" data-design-text-token="label-sm">Journal</a>
+          <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Visualisation</a>
+          <a href="../solvea/Solvea.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Solvea</a>
+          <a href="../therapist/Therapist.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Therapist</a>
+          <a href="../help-resources/HelpResources.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Help &amp; Resources</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing-page/LandingPage.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span id="nav-user-name">Maya</span>
+          </a>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../journal-home/JournalHome.html" aria-current="page" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-body text-label-lg">Journal</a>
+        <a href="../visualisation/Visualisation.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Visualisation</a>
+        <a href="../solvea/Solvea.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Solvea</a>
+        <a href="../therapist/Therapist.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Therapist</a>
+        <a href="../help-resources/HelpResources.html" class="px-gutter-md py-2.5 rounded-full text-on-surface hover:bg-surface-container font-body text-label-lg">Help &amp; Resources</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Welcoming Greeting + Primary Journal CTA -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-xl">
+          <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">tuesday, 15 december — your quiet page</span>
+          <h1 id="greeting-heading" class="font-display text-display-lg-mobile sm:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Good morning, Maya.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Take a breath and put whatever is on your mind onto paper. You can save an entry privately without running any analysis.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a href="../journal-entry/JournalEntry.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">Write a journal entry</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace: Recent Entries (Primary) + Emotion Wheel Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Recent Journal Entries -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md" aria-labelledby="recent-entries-heading">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h2 id="recent-entries-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent journal entries</h2>
+            <a href="../journal-entry/JournalEntry.html" class="font-body text-label-sm text-on-surface-variant underline underline-offset-4 hover:text-on-surface" data-design-text-token="label-sm">New page</a>
+          </div>
+
+          <div id="entries-list" class="flex flex-col gap-gutter-md">
+            <!-- Populated by JS with realistic defaults + any saved localStorage entries -->
+          </div>
+        </section>
+
+        <!-- Emotion Wheel Preview -->
+        <aside class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Emotion wheel preview</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap any slice to check in with a feeling.</p>
+            </div>
+            <a href="../visualisation/Visualisation.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">Trends</a>
+          </div>
+
+          <div class="w-full max-w-xs mx-auto aspect-square">
+            <svg id="home-wheel" viewBox="0 0 360 360" class="w-full h-full overflow-visible" role="group" aria-label="Emotion wheel preview"></svg>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="preview-swatch" class="w-4 h-4 rounded-full border border-primary bg-emotion-joy shrink-0" aria-hidden="true"></span>
+              <span id="preview-name" class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Joy</span>
+            </div>
+            <span id="preview-hex" class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">#FFF435</span>
+          </div>
+
+          <div class="pt-gutter-xs flex flex-wrap gap-gutter-sm">
+            <a href="../solvea/Solvea.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble_outline</span>
+              <span>Talk with Solvea</span>
+            </a>
+            <a href="../help-resources/HelpResources.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">support</span>
+              <span>Help &amp; Resources</span>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-gutter-lg mt-gutter-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Miora — A little space to feel. Self-reflection prototype, not medical advice.
+        </p>
+        <a href="../help-resources/HelpResources.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">
+          Help &amp; Resources
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const DEFAULT_ENTRIES = [
+      {
+        id: 'e1',
+        title: 'Morning walk by the river',
+        date: 'Tuesday, 15 Dec • 08:40 AM',
+        excerpt: 'The air felt crisp and quiet before the streets woke up. Writing it down helped me notice how light my shoulders felt.',
+        emotion: 'Joy',
+        hex: '#FFF435',
+        analysed: true
+      },
+      {
+        id: 'e2',
+        title: 'Unfinished thoughts before sleep',
+        date: 'Sunday, 13 Dec • 10:15 PM',
+        excerpt: 'Just wanted a quiet place to put down everything from this week without needing to label or solve it tonight.',
+        emotion: null,
+        hex: null,
+        analysed: false
+      },
+      {
+        id: 'e3',
+        title: 'Rainy afternoon at the window',
+        date: 'Friday, 11 Dec • 04:20 PM',
+        excerpt: 'Everything felt a little slower today. Missed an old friend and let myself sit with the quiet for a while.',
+        emotion: 'Sadness',
+        hex: '#79B2E9',
+        analysed: true
+      }
+    ];
+
+    const EMOTIONS = [
+      { id: 'joy', name: 'Joy', hex: '#FFF435' },
+      { id: 'anxiety', name: 'Anxiety', hex: '#F4B16B' },
+      { id: 'anger', name: 'Anger', hex: '#FE0211' },
+      { id: 'disgust', name: 'Disgust', hex: '#2DA75E' },
+      { id: 'envy', name: 'Envy', hex: '#8EE6D8' },
+      { id: 'sadness', name: 'Sadness', hex: '#79B2E9' },
+      { id: 'ennui', name: 'Ennui', hex: '#DD7CFF' },
+      { id: 'fear', name: 'Fear', hex: '#BDADD4' },
+      { id: 'embarrassment', name: 'Embarrassment', hex: '#FFA6DC' }
+    ];
+
+    let selectedId = 'joy';
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      nav.hidden = !nav.hidden;
+    }
+
+    function loadUserAndEntries() {
+      let userName = 'Maya';
+      let saved = [];
+      try {
+        userName = localStorage.getItem('miora_user_name') || 'Maya';
+        const raw = localStorage.getItem('miora_journal_entries');
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+
+      document.getElementById('nav-user-name').textContent = userName;
+      document.getElementById('greeting-heading').textContent = `Good morning, ${userName}.`;
+
+      const allEntries = [...saved, ...DEFAULT_ENTRIES];
+      const list = document.getElementById('entries-list');
+      list.innerHTML = allEntries.map(entry => `
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                 class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">${escapeHtml(entry.title)}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">${escapeHtml(entry.date)}</p>
+            </div>
+            ${entry.emotion ? `
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full border border-primary" style="background-color:${entry.hex}" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">${escapeHtml(entry.emotion)}</span>
+              </span>
+            ` : `
+              <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">
+                Saved without analysis
+              </span>
+            `}
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">${escapeHtml(entry.excerpt)}</p>
+          <footer class="pt-gutter-xs flex flex-wrap items-center gap-gutter-md">
+            <a href="../journal-entry/JournalEntry.html?id=${encodeURIComponent(entry.id)}" class="font-body text-label-sm text-on-surface underline underline-offset-4 hover:text-on-surface-variant" data-design-text-token="label-sm">Open &amp; edit</a>
+            ${!entry.analysed ? `<a href="../emotion-analysis/EmotionAnalysis.html?text=${encodeURIComponent(entry.excerpt)}" class="font-body text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Analyse emotions (optional)</a>` : ''}
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function renderHomeWheel() {
+      const svg = document.getElementById('home-wheel');
+      const cx = 180, cy = 180, rOuter = 135, rInner = 46;
+      const step = (2 * Math.PI) / EMOTIONS.length;
+      let html = '';
+
+      EMOTIONS.forEach((em, idx) => {
+        const startAngle = -Math.PI / 2 + idx * step;
+        const endAngle = startAngle + step;
+        const midAngle = (startAngle + endAngle) / 2;
+        const isSelected = em.id === selectedId;
+        const pop = isSelected ? 7 : 0;
+        const ox = Math.cos(midAngle) * pop;
+        const oy = Math.sin(midAngle) * pop;
+
+        const x1 = cx + rOuter * Math.cos(startAngle);
+        const y1 = cy + rOuter * Math.sin(startAngle);
+        const x2 = cx + rOuter * Math.cos(endAngle);
+        const y2 = cy + rOuter * Math.sin(endAngle);
+        const x3 = cx + rInner * Math.cos(endAngle);
+        const y3 = cy + rInner * Math.sin(endAngle);
+        const x4 = cx + rInner * Math.cos(startAngle);
+        const y4 = cy + rInner * Math.sin(startAngle);
+
+        const d = `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rInner} ${rInner} 0 0 0 ${x4} ${y4} Z`;
+        const lx = cx + 158 * Math.cos(midAngle);
+        const ly = cy + 158 * Math.sin(midAngle);
+
+        html += `
+          <g class="wheel-slice" tabindex="0" role="button" aria-label="${em.name}" aria-pressed="${isSelected}"
+             transform="translate(${ox.toFixed(1)}, ${oy.toFixed(1)})"
+             onclick="selectHomeEmotion('${em.id}')">
+            <path d="${d}" fill="${em.hex}" stroke="#493D40" stroke-width="${isSelected ? 2.5 : 1.25}" stroke-linejoin="round"/>
+          </g>
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+                fill="#493D40" font-family="DM Sans, sans-serif" font-size="11" font-weight="${isSelected ? '600' : '500'}">
+            ${em.name}
+          </text>
+        `;
+      });
+
+      html += `<circle cx="${cx}" cy="${cy}" r="${rInner - 3}" fill="#FAF9F6" stroke="#493D40" stroke-width="1.25"/>`;
+      svg.innerHTML = html;
+    }
+
+    function selectHomeEmotion(id) {
+      selectedId = id;
+      const em = EMOTIONS.find(e => e.id === id);
+      if (!em) return;
+      document.getElementById('preview-swatch').style.backgroundColor = em.hex;
+      document.getElementById('preview-name').textContent = em.name;
+      document.getElementById('preview-hex').textContent = em.hex;
+      renderHomeWheel();
+    }
+
+    loadUserAndEntries();
+    renderHomeWheel();
+  </script>
+
+
+</body></html>

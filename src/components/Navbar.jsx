@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '#home', label: 'Home' },
@@ -10,22 +10,52 @@ const NAV_ITEMS = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ currentPath = '/', onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isCaseStudy = currentPath.startsWith('/work/');
+
+  const handleLinkClick = (e, hash) => {
+    setMenuOpen(false);
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('/', hash);
+    }
+  };
 
   return (
     <header className="site-nav" role="banner">
       <div className="container">
         <div className="site-nav-inner">
-          <a href="#home" className="nav-brand" aria-label="Poojya Rajvanshi, back to top">
+          <a
+            href="/"
+            className="nav-brand"
+            aria-label="Poojya Rajvanshi, back to portfolio home"
+            onClick={(e) => handleLinkClick(e, '#home')}
+          >
             <span className="nav-brand-name">Poojya Rajvanshi</span>
           </a>
 
           <nav aria-label="Primary navigation">
             <ul className="nav-links">
+              {isCaseStudy && (
+                <li>
+                  <a
+                    href="/#work"
+                    className="nav-link nav-link--back"
+                    onClick={(e) => handleLinkClick(e, '#work')}
+                  >
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    <span>Portfolio</span>
+                  </a>
+                </li>
+              )}
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="nav-link">
+                  <a
+                    href={`/${item.href}`}
+                    className={`nav-link ${isCaseStudy && item.href === '#work' ? 'is-current' : ''}`}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -56,9 +86,9 @@ export default function Navbar() {
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   className="mobile-drawer-link"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                 >
                   {item.label}
                 </a>

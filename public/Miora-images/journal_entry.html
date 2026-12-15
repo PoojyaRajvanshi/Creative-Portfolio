@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Entry — Miora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493D40',
+        'on-primary': '#FAF9F6',
+        'primary-container': '#F1DEE2',
+        'on-primary-container': '#392D30',
+        'secondary': '#685B5E',
+        'on-secondary': '#FAF9F6',
+        'secondary-container': '#EBE0E1',
+        'on-secondary-container': '#352F30',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EE',
+        'surface-container': '#EDEAE3',
+        'surface-container-high': '#E4DFD6',
+        'on-surface': '#493D40',
+        'on-surface-variant': '#685B5E',
+        'outline': '#827377',
+        'outline-variant': '#D4C2C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'emotion-joy': '#FFF435',
+        'emotion-anger': '#FE0211',
+        'emotion-anxiety': '#F4B16B',
+        'emotion-disgust': '#2DA75E',
+        'emotion-envy': '#8EE6D8',
+        'emotion-sadness': '#79B2E9',
+        'emotion-ennui': '#DD7CFF',
+        'emotion-fear': '#BDADD4',
+        'emotion-embarrassment': '#FFA6DC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'wheel-select': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wheel-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wheel-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .notebook-paper {
+      background-image: linear-gradient(to bottom, transparent 31px, #EBE0E1 32px);
+      background-size: 100% 32px;
+      line-height: 32px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Header (Task Flow: Back button + Title) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../journal-home/JournalHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-sm hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">Back to Journal</span>
+        </a>
+
+        <span class="hidden sm:inline font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Miora Notebook</span>
+
+        <a href="../help-resources/HelpResources.html" class="font-body text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-4" data-design-text-token="label-sm">
+          Help &amp; Resources
+        </a>
+      </div>
+    </header>
+
+    <!-- Virtual Diary / Notebook Writing Area -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Save Confirmation Banner -->
+      <div id="save-banner" hidden role="status" class="bg-surface-container-low border border-outline-variant rounded-xl px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-emotion-disgust" aria-hidden="true">check_circle</span>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Saved privately to your journal. No emotion analysis required.
+          </p>
+        </div>
+        <a href="../journal-home/JournalHome.html" class="font-body text-label-sm text-on-surface underline underline-offset-4 shrink-0" data-design-text-token="label-sm">Return to Journal Home</a>
+      </div>
+
+      <!-- Notebook Sheet -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div>
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant" data-design-text-token="handwritten-md">dear diary,</span>
+            <p id="entry-date" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Tuesday, 15 December 2026</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Private to you</span>
+          </span>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Entry title (optional)</span>
+          <input id="entry-title" type="text" value="Afternoon quiet after a busy morning" placeholder="Give this page a title..." class="w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant font-headline text-headline-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Your thoughts</span>
+          <textarea id="entry-body" rows="10" placeholder="Write freely about how today feels..." class="notebook-paper w-full p-gutter-md rounded-md bg-surface border border-outline-variant font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">I finally stepped away from my desk for twenty minutes and sat in the sun with a warm mug of tea. My shoulders dropped for the first time all morning, and I feel grateful for the small pause.</textarea>
+        </label>
+
+        <!-- Actions: Save Entry (Primary, Independent) + Optional Analyse My Emotions -->
+        <div class="pt-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-t border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" onclick="saveEntry()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_added</span>
+              <span data-design-text-token="label-lg">Save entry</span>
+            </button>
+
+            <button type="button" onclick="analyseEntry()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Analyse my emotions (optional)</span>
+            </button>
+          </div>
+
+          <a href="../journal-home/JournalHome.html" class="font-body text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">
+            Cancel &amp; return
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function saveEntry() {
+      const title = document.getElementById('entry-title').value.trim() || 'Untitled journal page';
+      const body = document.getElementById('entry-body').value.trim();
+      if (!body) return;
+
+      const entry = {
+        id: 'entry_' + Date.now(),
+        title,
+        date: 'Tuesday, 15 Dec • Just now',
+        excerpt: body.length > 160 ? body.slice(0, 157) + '...' : body,
+        fullText: body,
+        emotion: null,
+        hex: null,
+        analysed: false
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('miora_journal_entries') || '[]');
+        existing.unshift(entry);
+        localStorage.setItem('miora_journal_entries', JSON.stringify(existing.slice(0, 12)));
+        localStorage.setItem('miora_last_entry_text', body);
+      } catch (e) {}
+
+      document.getElementById('save-banner').hidden = false;
+    }
+
+    function analyseEntry() {
+      const body = document.getElementById('entry-body').value.trim();
+      try {
+        if (body) localStorage.setItem('miora_last_entry_text', body);
+      } catch (e) {}
+      window.location.href = '../emotion-analysis/EmotionAnalysis.html?text=' + encodeURIComponent(body);
+    }
+  </script>
+
+
+</body></html>
